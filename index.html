@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 FINAL KEY - Linkvertise 🔥</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: linear-gradient(145deg, #0f0f17 0%, #08080e 100%);
+            border-radius: 32px;
+            padding: 25px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ffaa33;
+            font-size: 0.75rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ffd70033;
+        }
+
+        /* Timer Box */
+        .timer-box {
+            background: #050507;
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid #ffd70033;
+        }
+
+        .timer-label {
+            color: #aaa;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+        }
+
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD700;
+            font-family: monospace;
+        }
+
+        .key-number {
+            background: #ffd70020;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            color: #ffd700;
+            margin-top: 6px;
+        }
+
+        /* Current Key Preview */
+        .current-key-preview {
+            background: #00000055;
+            border-radius: 16px;
+            padding: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: 3px solid #FFD700;
+        }
+
+        .preview-label {
+            font-size: 0.65rem;
+            color: #aaa;
+        }
+
+        .preview-key {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #FFD700;
+            font-weight: bold;
+            background: #00000066;
+            padding: 5px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* Steps */
+        .step {
+            background: #0c0c12;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-left: 4px solid #444;
+            transition: all 0.3s ease;
+        }
+
+        .step.completed {
+            border-left-color: #00ff88;
+            background: #0a1a0a;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #1a1a24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 0.9rem;
+        }
+
+        .step.completed .step-number {
+            background: #00aa55;
+            color: white;
+        }
+
+        .step-name {
+            font-weight: bold;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        .step.completed .step-name {
+            color: #88ff88;
+        }
+
+        .step-link {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 8px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .step-link:hover {
+            background: linear-gradient(135deg, #FFE55C, #FFB347);
+        }
+
+        .verify-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #333;
+        }
+
+        .verify-btn {
+            background: #2a2a35;
+            color: #ffd700;
+            border: 1px solid #ffd70055;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .verify-btn:hover {
+            background: #3a3a48;
+        }
+
+        .verified-badge {
+            color: #00ff88;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Key Box */
+        .key-box {
+            background: linear-gradient(135deg, #1a3a1a, #0a2a0a);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid #FFD700;
+        }
+
+        .key-box h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .final-key {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #FFD700;
+            background: #00000066;
+            padding: 10px;
+            border-radius: 16px;
+            word-break: break-all;
+            margin: 12px 0;
+        }
+
+        .copy-btn {
+            background: #FFD700;
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .warning {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #ff8888;
+            margin-top: 15px;
+        }
+
+        .success-msg {
+            text-align: center;
+            color: #00ff88;
+            font-size: 0.7rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔓 FINAL KEY 🔓</h1>
+        <div class="subtitle">⚠️ Completa los 3 pasos para obtener la clave</div>
+
+        <!-- Timer -->
+        <div class="timer-box">
+            <div class="timer-label">⏰ PRÓXIMO CAMBIO DE KEY</div>
+            <div class="timer" id="timer">--:--:--</div>
+            <div class="key-number" id="keyNumber"></div>
+        </div>
+
+        <!-- Current Key Preview -->
+        <div class="current-key-preview">
+            <div class="preview-label">🔑 KEY ACTUAL (válida hasta el próximo cambio)</div>
+            <div class="preview-key" id="currentKeyPreview">Cargando...</div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step" id="step1">
+            <div class="step-header">
+                <div class="step-title">
+                    <div class="step-number">1</div>
+                    <div class="step-name">✅ PASO 1:</div>
+                </div>
+                <a href="#" id="link1" class="step-link" target="_blank">👉 CLIC AQUÍ - Linkvertise 1 👈</a>
+            </div>
+            <div class="verify-section">
+                <button class="verify-btn" onclick="verifyStep(1)">✔️ VERIFICAR QUE COMPLETÉ</button>
+                <span id="verifyStatus1" class="verified-badge"></span>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+            <div class="step-header">
+                <div class="step-title">
+                    <div class="step-number">2</div>
+                    <div class="step-name">✅ PASO 2:</div>
+                </div>
+                <a href="#" id="link2" class="step-link" target="_blank">👉 CLIC AQUÍ - Linkvertise 2 👈</a>
+            </div>
+            <div class="verify-section">
+                <button class="verify-btn" onclick="verifyStep(2)">✔️ VERIFICAR QUE COMPLETÉ</button>
+                <span id="verifyStatus2" class="verified-badge"></span>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" id="step3">
+            <div class="step-header">
+                <div class="step-title">
+                    <div class="step-number">3</div>
+                    <div class="step-name">✅ PASO 3:</div>
+                </div>
+                <a href="#" id="link3" class="step-link" target="_blank">👉 CLIC AQUÍ - Linkvertise 3 👈</a>
+            </div>
+            <div class="verify-section">
+                <button class="verify-btn" onclick="verifyStep(3)">✔️ VERIFICAR QUE COMPLETÉ</button>
+                <span id="verifyStatus3" class="verified-badge"></span>
+            </div>
+        </div>
+
+        <!-- Key Box (hidden until all steps completed) -->
+        <div class="key-box" id="keyBox" style="display: none;">
+            <h3>🎉 ¡FELICIDADES! 🎉</h3>
+            <div>TU FINAL KEY ES:</div>
+            <div class="final-key" id="finalKey"></div>
+            <div class="preview-label">⏳ Esta key es válida hasta el próximo cambio de hora ⏳</div>
+            <button class="copy-btn" onclick="copyKey()">📋 COPIAR KEY</button>
+        </div>
+
+        <div class="warning">⚠️ Las keys cambian automáticamente CADA HORA</div>
+        <div class="success-msg" id="successMsg"></div>
+    </div>
+
+    <script>
+        // ==================== TUS 100 KEYS ====================
+        const keys = [
+            "Free_LXHUb_9k2m", "Free_LXHUb_4x7p", "Free_LXHUb_1q8z", "Free_LXHUb_5v3c", "Free_LXHUb_6w2n",
+            "Free_LXHUb_0r9t", "Free_LXHUb_3y5b", "Free_LXHUb_7u4e", "Free_LXHUb_2a6d", "Free_LXHUb_8s1j",
+            "Free_LXHUb_m4k9", "Free_LXHUb_p2x7", "Free_LXHUb_n5v3", "Free_LXHUb_q8w1", "Free_LXHUb_z6c4",
+            "Free_LXHUb_t9f2", "Free_LXHUb_g3h7", "Free_LXHUb_r5j8", "Free_LXHUb_l1y0", "Free_LXHUb_d4a6",
+            "Free_LXHUb_f7s2", "Free_LXHUb_k9u5", "Free_LXHUb_c3e8", "Free_LXHUb_x1w4", "Free_LXHUb_v6b9",
+            "Free_LXHUb_h8n2", "Free_LXHUb_j0m7", "Free_LXHUb_z4p1", "Free_LXHUb_q2l6", "Free_LXHUb_w9r3",
+            "Free_LXHUb_t5c8", "Free_LXHUb_y7f1", "Free_LXHUb_a3d6", "Free_LXHUb_u8g4", "Free_LXHUb_o2k9",
+            "Free_LXHUb_e5s7", "Free_LXHUb_i0n3", "Free_LXHUb_b4x2", "Free_LXHUb_m7v1", "Free_LXHUb_p9h6",
+            "Free_LXHUb_c1w8", "Free_LXHUb_r6z3", "Free_LXHUb_f2q5", "Free_LXHUb_g4t9", "Free_LXHUb_l8j2",
+            "Free_LXHUb_n0d7", "Free_LXHUb_y3k1", "Free_LXHUb_v5a4", "Free_LXHUb_h9u6", "Free_LXHUb_s7e2",
+            "Free_LXHUb_x1b8", "Free_LXHUb_o4c3", "Free_LXHUb_z6m9", "Free_LXHUb_w2p5", "Free_LXHUb_d8f1",
+            "Free_LXHUb_q0g7", "Free_LXHUb_k3r4", "Free_LXHUb_t7v2", "Free_LXHUb_9a5n", "Free_LXHUb_4j1y",
+            "Free_LXHUb_2e6h", "Free_LXHUb_8c0s", "Free_LXHUb_5l3x", "Free_LXHUb_7u9d", "Free_LXHUb_1p4b",
+            "Free_LXHUb_6m2k", "Free_LXHUb_0z8f", "Free_LXHUb_3g7w", "Free_LXHUb_f5c1", "Free_LXHUb_r9t4",
+            "Free_LXHUb_j2n7", "Free_LXHUb_y8q3", "Free_LXHUb_h4v0", "Free_LXHUb_a6k5", "Free_LXHUb_d1x9",
+            "Free_LXHUb_w3e7", "Free_LXHUb_s0b2", "Free_LXHUb_m7g6", "Free_LXHUb_p5z4", "Free_LXHUb_u8l1",
+            "Free_LXHUb_c2t9", "Free_LXHUb_n4r6", "Free_LXHUb_g9o3", "Free_LXHUb_v6i0", "Free_LXHUb_k1f5",
+            "Free_LXHUb_q7a8", "Free_LXHUb_x3d2", "Free_LXHUb_e0y4", "Free_LXHUb_z5j7", "Free_LXHUb_l2c6",
+            "Free_LXHUb_t8p1", "Free_LXHUb_r4m9", "Free_LXHUb_h0w3", "Free_LXHUb_b6u2", "Free_LXHUb_7k4v",
+            "Free_LXHUb_9s8n", "Free_LXHUb_2f5d", "Free_LXHUb_1g3a", "Free_LXHUb_0q6r", "Free_LXHUb_4x9c"
+        ];
+
+        // ==================== CAMBIA ESTOS 3 ENLACES ====================
+        const LINKVERTISE_URLS = {
+            1: "https://linkvertise.com/TU_ENLACE_1",  // 👈 CAMBIA ESTO
+            2: "https://linkvertise.com/TU_ENLACE_2",  // 👈 CAMBIA ESTO
+            3: "https://linkvertise.com/TU_ENLACE_3"   // 👈 CAMBIA ESTO
+        };
+        // ================================================================
+
+        let stepsVerified = [false, false, false];
+        let currentKeyIndex = -1;
+        let currentKey = "";
+
+        // Asignar los enlaces a los botones
+        document.getElementById('link1').href = LINKVERTISE_URLS[1];
+        document.getElementById('link2').href = LINKVERTISE_URLS[2];
+        document.getElementById('link3').href = LINKVERTISE_URLS[3];
+
+        function getKeyIndexByHour() {
+            const now = new Date();
+            const startDate = new Date(2025, 0, 1);
+            const hoursSinceStart = Math.floor((now - startDate) / (1000 * 60 * 60));
+            return hoursSinceStart % keys.length;
+        }
+
+        function updateCurrentKey() {
+            const newIndex = getKeyIndexByHour();
+            if (newIndex !== currentKeyIndex) {
+                currentKeyIndex = newIndex;
+                currentKey = keys[currentKeyIndex];
+                document.getElementById('currentKeyPreview').innerHTML = currentKey;
+                document.getElementById('keyNumber').innerHTML = `📌 Key #${currentKeyIndex + 1} de ${keys.length}`;
+                
+                if (document.getElementById('keyBox').style.display !== 'none') {
+                    document.getElementById('finalKey').innerHTML = currentKey;
+                }
+            }
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const nextHour = new Date(now);
+            nextHour.setHours(now.getHours() + 1, 0, 0, 0);
+            const diff = nextHour - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('timer').innerHTML = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const oldIndex = currentKeyIndex;
+            updateCurrentKey();
+            
+            if (oldIndex !== currentKeyIndex && oldIndex !== -1) {
+                // Resetear pasos cuando cambia la key
+                stepsVerified = [false, false, false];
+                document.getElementById('keyBox').style.display = 'none';
+                for(let i = 1; i <= 3; i++) {
+                    const stepDiv = document.getElementById(`step${i}`);
+                    stepDiv.classList.remove('completed');
+                    document.getElementById(`verifyStatus${i}`).innerHTML = '';
+                }
+                const msg = document.getElementById('successMsg');
+                msg.innerHTML = "⏰ ¡LA KEY HA CAMBIADO! Completa los 3 pasos nuevamente.";
+                setTimeout(() => msg.innerHTML = "", 4000);
+            }
+        }
+
+        function verifyStep(step) {
+            if (stepsVerified[step - 1]) {
+                document.getElementById('successMsg').innerHTML = "⚠️ Este paso ya lo verificaste antes";
+                setTimeout(() => document.getElementById('successMsg').innerHTML = "", 2000);
+                return;
+            }
+            
+            stepsVerified[step - 1] = true;
+            const stepDiv = document.getElementById(`step${step}`);
+            stepDiv.classList.add('completed');
+            document.getElementById(`verifyStatus${step}`).innerHTML = '✅ VERIFICADO';
+            
+            document.getElementById('successMsg').innerHTML = `✅ ¡Paso ${step} completado correctamente!`;
+            setTimeout(() => document.getElementById('successMsg').innerHTML = "", 2000);
+            
+            if (stepsVerified[0] && stepsVerified[1] && stepsVerified[2]) {
+                document.getElementById('finalKey').innerHTML = currentKey;
+                document.getElementById('keyBox').style.display = 'block';
+                document.getElementById('successMsg').innerHTML = "🎉 ¡FELICIDADES! Has obtenido tu FINAL KEY 🎉";
+            }
+        }
+
+        function copyKey() {
+            const keyText = document.getElementById('finalKey').innerText;
+            navigator.clipboard.writeText(keyText).then(() => {
+                document.getElementById('successMsg').innerHTML = "📋 Key copiada: " + keyText;
+                setTimeout(() => document.getElementById('successMsg').innerHTML = "", 2000);
+            });
+        }
+
+        updateCurrentKey();
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+  </html>
